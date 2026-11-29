@@ -25,6 +25,7 @@ Plugins installed in Claude Code (user scope).
 | playwright | claude-plugins-official | Browser automation via Playwright MCP | https://github.com/microsoft/playwright-mcp |
 | chrome-devtools-mcp | claude-plugins-official | Control/inspect live Chrome | https://github.com/ChromeDevTools/chrome-devtools-mcp |
 | github | claude-plugins-official | GitHub MCP server (needs `GITHUB_PERSONAL_ACCESS_TOKEN`) | https://github.com/github/github-mcp-server |
+| cc-plugin-you-should-know | builtin | Recommended: a side agent watches longer tasks and surfaces things you might miss above the prompt | Ships with Claude Code |
 
 ## Reinstall
 
@@ -38,6 +39,9 @@ claude plugin install caveman@caveman   # update: claude plugin update caveman@c
 for p in superpowers frontend-design feature-dev code-review security-guidance skill-creator playwright chrome-devtools-mcp github; do
   claude plugin install "$p@claude-plugins-official"
 done
+
+# Built in: enable only, no install needed
+claude plugin enable cc-plugin-you-should-know@builtin
 ```
 
 GitHub plugin token (fish, `~/.config/fish/config.fish`):
