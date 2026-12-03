@@ -53,9 +53,6 @@
           "id": "omarchy.media"
         },
         {
-          "id": "ultron.screenshare"
-        },
-        {
           "id": "omarchy.system-update"
         }
       ],
@@ -88,6 +85,9 @@
         },
         {
           "id": "omarchy.microphone"
+        },
+        {
+          "id": "ultron.screenshare"
         },
         {
           "id": "custom.monitor"

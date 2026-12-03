@@ -19,7 +19,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `nvim/` | LazyVim + Omarchy theme sync, my old shortcuts, Claude Code, DAP, Rust, Markdown, Diffview, images |
 | `ghostty/` | Ghostty terminal (default): 3px padding, launches fish → tmux |
 | `mise/` | mise: `disable_tools = ["uv"]` so the standalone `~/.local/bin/uv` is used instead of Omarchy's lazy mise uv (it was re-downloading uv on every `uv` call); pnpm pin |
-| `omarchy/` | Omarchy shell/bar (screensaver off, lock after 5 min; now playing + play/pause, screen-share indicator next to the weather; mic mute next to the speaker), menu extensions, hooks |
+| `omarchy/` | Omarchy shell/bar (screensaver off, lock after 5 min; now playing + play/pause next to the weather; mic mute and screen-share indicator next to the speaker), menu extensions, hooks |
 | `omarchy/plugins/ultron.lock/` | Custom lock screen: current wallpaper (sharp, dark tint), big clock + date, Omarchy password box |
 | `omarchy/plugins/ultron.screenshare/` | Bar: red screen icon while any app (Teams, Meet, Discord…) shares the screen. Detects the `xdph-streaming-*` PipeWire node the Hyprland portal creates per share |
 | `omarchy/plugins/custom.monitor/` | Display panel (bar, right): adds a Mode row — Extend / Mirror / External only — when an external display is connected |
