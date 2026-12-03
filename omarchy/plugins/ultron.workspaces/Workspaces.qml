@@ -414,18 +414,6 @@ BarWidget {
           }
         }
 
-        // A box around every workspace; the one on screen gets a solid border.
-        Rectangle {
-          anchors.fill: parent
-          anchors.topMargin: Style.space(5)
-          anchors.bottomMargin: Style.space(5)
-          anchors.leftMargin: Style.space(1)
-          anchors.rightMargin: Style.space(1)
-          radius: Style.space(4)
-          color: "transparent"
-          border.width: 1
-          border.color: Qt.alpha(wsButton.lineColor, wsButton.shown ? 0.9 : 0.35)
-        }
       }
     }
   }
