@@ -342,6 +342,8 @@ BarWidget {
         readonly property bool showIcons: !root.vertical && apps.length > 0
         readonly property real iconSize: Style.bar.iconSize
         readonly property real iconGap: Style.space(4)
+        readonly property string number: slot === root.slots ? "0" : String(slot)
+        readonly property color lineColor: root.bar ? root.bar.barForeground : Color.foreground
 
         // A gap sets visiting workspaces apart from the monitor's own.
         Layout.leftMargin: firstGuest && !root.vertical ? Style.space(6) : 0
@@ -350,12 +352,12 @@ BarWidget {
         bar: root.bar
         // Icons are children, not text, so tell the button it has content.
         hasVisualContent: showIcons || text !== ""
-        text: showIcons ? "" : (shown ? root.modeGlyph(root.activeMode) : (slot === root.slots ? "0" : String(slot)))
+        text: showIcons ? "" : (shown ? root.modeGlyph(root.activeMode) : number)
         opacity: showIcons ? (shown ? 1 : 0.6) : (occupied || shown ? 1 : 0.5)
         horizontalMargin: 6
         verticalPadding: 6
         fixedWidth: root.vertical ? root.barSize
-          : (showIcons ? apps.length * iconSize + (apps.length - 1) * iconGap + Style.space(12) : Style.space(20))
+          : (showIcons ? appRow.implicitWidth + Style.space(14) : Style.space(20))
         fixedHeight: root.barSize
         onPressed: function() {
           if (shown) root.cycleLayout()
@@ -368,6 +370,16 @@ BarWidget {
           anchors.centerIn: parent
           spacing: wsButton.iconGap
           visible: wsButton.showIcons
+
+          // "1:" in front of the workspace's icons.
+          Text {
+            anchors.verticalCenter: parent.verticalCenter
+            textFormat: Text.PlainText
+            text: wsButton.number + ":"
+            color: wsButton.lineColor
+            font.family: root.bar ? root.bar.fontFamily : Style.font.family
+            font.pixelSize: Style.font.body
+          }
 
           Repeater {
             model: wsButton.showIcons ? wsButton.apps : []
@@ -402,16 +414,17 @@ BarWidget {
           }
         }
 
-        // The workspace on screen is underlined.
+        // A box around every workspace; the one on screen gets a solid border.
         Rectangle {
-          visible: wsButton.showIcons && wsButton.shown
-          width: appRow.width
-          height: 2
-          radius: 1
-          anchors.horizontalCenter: parent.horizontalCenter
-          anchors.bottom: parent.bottom
-          anchors.bottomMargin: Style.space(4)
-          color: root.bar ? root.bar.barForeground : Color.foreground
+          anchors.fill: parent
+          anchors.topMargin: Style.space(5)
+          anchors.bottomMargin: Style.space(5)
+          anchors.leftMargin: Style.space(1)
+          anchors.rightMargin: Style.space(1)
+          radius: Style.space(4)
+          color: "transparent"
+          border.width: 1
+          border.color: Qt.alpha(wsButton.lineColor, wsButton.shown ? 0.9 : 0.35)
         }
       }
     }
