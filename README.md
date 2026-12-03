@@ -22,6 +22,8 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `omarchy/` | Omarchy shell/bar (screensaver off, lock after 5 min; now playing at the start of the right group; mic mute next to the speaker; display icon turns red while screen sharing), menu extensions, hooks |
 | `omarchy/plugins/ultron.lock/` | Custom lock screen: current wallpaper (sharp, dark tint), big clock + date, Omarchy password box |
 | `omarchy/plugins/ultron.workspaces/` | Clone of the workspaces widget: a workspace with windows shows `N:` and its apps' icons (up to 3), empty it shows its number. Icons come from each window's desktop entry; new apps are picked up live (rescans when the app list changes or an icon is missing) |
+| `omarchy/plugins/ultron.notifications/` | Clone of Omarchy's notification service: every non-critical notification disappears after 3 seconds (critical ones wait to be dismissed) |
+| `omarchy/plugins/ultron.notifycenter/` | Bell next to `<` in the bar: left click lists past notifications with a Do Not Disturb switch, "Show recent on screen" and "Dismiss all"; right click toggles Do Not Disturb. Reads the history Omarchy already keeps |
 | `omarchy/plugins/ultron.nowplaying/` | Bar: now-playing title scrolling as a marquee while music plays. Left click opens previous / play-pause / next, right click plays/pauses, scroll skips. Reads MPRIS directly (user bar widgets can't reach Omarchy's media service); the built-in service stays on, so media keys keep working |
 | `omarchy/plugins/ultron.microphone/` | Clone of the mic widget: click mutes/unmutes, turns red while any app is recording. Red is the theme's `red`, or a plain red when the theme's is grey (monochrome themes) |
 | `omarchy/plugins/custom.monitor/` | Display panel (bar, right): adds a Mode row — Extend / Mirror / External only — when an external display is connected. Its icon turns red while any app (Teams, Meet, Discord…) shares the screen, detected from the `xdg-desktop-portal-hyprland` PipeWire node; theme red, or plain red on monochrome themes |
@@ -58,47 +60,17 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 
 ## Restore
 
+On a fresh Omarchy install:
+
 ```bash
 git clone -b omarchy https://github.com/thearpankumar/dotfiles.git ~/dotfiles-omarchy
 cd ~/dotfiles-omarchy
-
-# Configs
-for d in */; do
-  case "$d" in etc/|usr/|local/|systemd/) continue ;; esac
-  cp -r "$d" ~/.config/
-done
-cp starship.toml xdg-terminals.list mimeapps.list chromium-flags.conf ~/.config/
-chsh -s /usr/bin/fish
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm   # then prefix + I in tmux
-hyprctl reload
-
-# Scripts and user services (lid lock, login wallpaper sync, game mode)
-mkdir -p ~/.local/bin ~/.config/systemd/user
-cp local/bin/* ~/.local/bin/
-cp systemd/user/* ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now omarchy-logind-lock.service omarchy-login-wallpaper.path
-
-# Lock screen clone
-omarchy plugin enable ultron.lock && omarchy restart shell
-
-# Now playing, mic
-omarchy plugin enable ultron.nowplaying
-omarchy plugin enable ultron.microphone
-omarchy plugin enable ultron.workspaces
-
-# Display panel with Extend / Mirror / External only
-omarchy plugin enable custom.monitor && omarchy restart shell
-
-# System files (login theme, boot theme, lid behaviour)
-sudo cp -r usr/share/sddm/themes/omarchy-wallpaper /usr/share/sddm/themes/
-sudo cp -r usr/share/plymouth/themes/omarchy-black /usr/share/plymouth/themes/
-sudo cp etc/sddm.conf.d/zz-login-wallpaper.conf /etc/sddm.conf.d/
-sudo cp etc/systemd/logind.conf.d/30-lid-on-ac-lock.conf /etc/systemd/logind.conf.d/
-sudo install -d -o "$USER" -g "$USER" -m 755 /var/lib/omarchy-login-wallpaper
-sudo systemctl kill -s HUP systemd-logind      # reload, never restart logind
-sudo plymouth-set-default-theme omarchy-black && sudo limine-update
+./install.sh            # configs, bar plugins, scripts, user services, fish/tmux, hyprtasking
+./install.sh --system   # same, plus login theme, boot theme and lid behaviour (asks for sudo)
 ```
+
+It backs up everything it replaces in `~/.config` to `~/.cache/dotfiles-backup-<date>.tar.gz`
+first, and is safe to rerun. Afterwards press tmux prefix + I once, then log out and back in.
 
 ## hyprtasking (overview plugin)
 
@@ -115,9 +87,12 @@ hyprtasking-build        # clones to ~/.local/src/hyprtasking, picks the commit 
 Then log out and back in. `hypr/hyprtasking.lua` loads the plugin only if that file
 exists, so the rest of the config works without it.
 
-**Rerun `hyprtasking-build` after every Hyprland update**, then log out and in. If upstream
-has no pin for the new Hyprland yet, the script says so; until then move
-`~/.local/lib/hyprland/libhyprtasking.so` away, because a mismatched plugin can crash Hyprland.
+**Rerun `hyprtasking-build` after every Hyprland update**, then log out and in. Until then the
+overview just doesn't open: Hyprland refuses a plugin built for another version ("API version
+mismatch") instead of crashing. If upstream has no pin for the new Hyprland yet, the script says so.
+
+If an Omarchy update ever breaks one of the cloned bar plugins (they're copies of built-ins),
+`omarchy plugin disable <id>` (e.g. `ultron.workspaces`) brings the built-in back.
 
 Symlinks such as `nvim/lua/plugins/theme.lua` and `btop/themes/current.theme` point into
 `~/.local/state/omarchy/current/theme/`, so apps follow whatever Omarchy theme is active.

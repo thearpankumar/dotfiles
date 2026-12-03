@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ultron.notifycenter",
+  "name": "Notification centre",
+  "version": "1.0.0",
+  "author": "ultron",
+  "description": "Bell in the bar: past notifications in a panel, Do Not Disturb switch",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "NotifyCenter.qml"
+  },
+  "barWidget": {
+    "displayName": "Notification centre",
+    "description": "Past notifications and Do Not Disturb",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

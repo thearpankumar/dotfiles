@@ -69,6 +69,9 @@
           "id": "omarchy.tray"
         },
         {
+          "id": "ultron.notifycenter"
+        },
+        {
           "id": "omarchy.keyboard-layout"
         },
         {
@@ -102,10 +105,12 @@
     "position": "top"
   },
   "cloneSourceRestores": [
-    "ultron.lock"
+    "ultron.lock",
+    "ultron.notifications"
   ],
   "disabledPlugins": [
-    "omarchy.lock"
+    "omarchy.lock",
+    "omarchy.notifications"
   ],
   "dock": {
     "pinned": [
@@ -126,6 +131,9 @@
   "plugins": [
     {
       "id": "ultron.lock"
+    },
+    {
+      "id": "ultron.notifications"
     }
   ],
   "version": 1
