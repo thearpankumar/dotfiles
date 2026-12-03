@@ -91,3 +91,7 @@ o.bind("SUPER + F1", "Toggle game mode", "~/.local/bin/omarchy-gamemode toggle")
 
 -- Todo App: open if closed, close if open (SUPER + Q also closes it).
 o.bind("SUPER + N", "Todo App", "/home/ultron/.local/bin/todo_app --toggle")
+
+-- Alt+Tab switches workspaces (replaces Omarchy's window cycling on these keys).
+o.rebind("ALT + TAB", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))
+o.rebind("ALT + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))

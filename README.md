@@ -50,6 +50,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `CTRL + SHIFT + ESC` | btop (task manager) |
 | `SUPER + SHIFT + scroll` | Cycle and raise windows on the workspace |
 | `SUPER + W` | Disabled (`SUPER + Q` closes windows) |
+| `ALT + TAB` / `ALT + SHIFT + TAB` | Next / previous workspace (replaces window cycling) |
 | 3-finger swipe up / down | Open / close the overview (hyprtasking) |
 | 3-finger swipe left / right | Switch workspace |
 | Overview: left-drag / right click | Move a window to another workspace / go to that workspace (closing lands on the hovered workspace) |
