@@ -1449,6 +1449,13 @@ Item {
     // Put the last few back on screen.
     function showHistory(): string { service.replayHistory(); return "ok" }
 
+    // Forget every past notification (the bar's notification centre "Clear all").
+    function clearHistory(): string {
+      service.historyEntries = []
+      service.saveSoon("history")
+      return "ok"
+    }
+
     // Take cards off the screen by summary substring, used by the first-run
     // notifications once their action has been clicked.
     function dismiss(summary: string): string {

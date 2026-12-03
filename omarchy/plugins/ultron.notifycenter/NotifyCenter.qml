@@ -254,9 +254,13 @@ BarWidget {
         }
 
         Button {
-          text: "Dismiss all"
+          text: "Clear all"
           foreground: root.bar.foreground
-          onClicked: root.ipc("dismissAll")
+          onClicked: {
+            root.ipc("dismissAll")
+            root.ipc("clearHistory")
+            root.entries = []
+          }
         }
       }
     }
