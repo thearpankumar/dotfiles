@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.Pipewire
 import qs.Ui
 import qs.Commons
 import qs.Commons as Commons
@@ -10,6 +11,19 @@ import "Model.js" as Model
 Panel {
   id: root
   moduleName: "omarchy.monitor"
+
+  // Screen sharing turns the icon red. Every share goes through
+  // xdg-desktop-portal-hyprland, which keeps one PipeWire Video/Source node
+  // (node.name "xdg-desktop-portal-hyprland") alive per running share.
+  readonly property bool screenSharing: {
+    var nodes = Pipewire.nodes ? Pipewire.nodes.values : []
+    for (var i = 0; i < nodes.length; i++)
+      if (nodes[i] && String(nodes[i].name || "") === "xdg-desktop-portal-hyprland") return true
+    return false
+  }
+  // Theme red (colors.toml "red"), or a plain red when a monochrome theme
+  // makes that a grey.
+  readonly property color shareColor: Commons.Color.urgent.hslSaturation >= 0.25 ? Commons.Color.urgent : "#e5484d"
   ipcTarget: "omarchy.monitor"
   manageIpc: false
 
@@ -512,6 +526,9 @@ Panel {
     anchors.fill: parent
     bar: root.bar
     text: Quickshell.screens.length > 1 ? "󰍺" : "󰍹"
+    active: root.screenSharing
+    activeColor: root.shareColor
+    tooltipText: root.screenSharing ? "Sharing your screen" : ""
     onPressed: function(b) { root.toggle() }
     onWheelMoved: function(delta) {
       if (!root.brightnessAvailable) return
