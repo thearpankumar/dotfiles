@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "none",
     "layout": {
       "center": [
         {
@@ -17,7 +17,6 @@
       ],
       "centerEnd": [
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Delhi",
@@ -40,11 +39,12 @@
               "zone": "Europe/London"
             }
           ],
-          "units": "C",
           "here": {
             "name": "Delhi",
             "zone": "Asia/Kolkata"
-          }
+          },
+          "id": "omarchy.elsewhen",
+          "units": "C"
         },
         {
           "id": "omarchy.weather"
@@ -54,9 +54,6 @@
         },
         {
           "id": "ultron.screenshare"
-        },
-        {
-          "id": "omarchy.microphone"
         },
         {
           "id": "omarchy.system-update"
@@ -88,6 +85,9 @@
         },
         {
           "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.microphone"
         },
         {
           "id": "custom.monitor"
