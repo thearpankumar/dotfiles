@@ -340,6 +340,9 @@ BarWidget {
           return out.slice(0, root.maxAppIcons)
         }
         readonly property bool showIcons: !root.vertical && apps.length > 0
+        // Horizontal bars draw number + icons themselves so both share one
+        // centre line; only the empty workspace on screen keeps the layout glyph.
+        readonly property bool ownLabel: !root.vertical && !(shown && apps.length === 0)
         readonly property real iconSize: Style.bar.iconSize
         readonly property real iconGap: Style.space(4)
         readonly property string number: slot === root.slots ? "0" : String(slot)
@@ -351,13 +354,13 @@ BarWidget {
 
         bar: root.bar
         // Icons are children, not text, so tell the button it has content.
-        hasVisualContent: showIcons || text !== ""
-        text: showIcons ? "" : (shown ? root.modeGlyph(root.activeMode) : number)
-        opacity: showIcons ? (shown ? 1 : 0.6) : (occupied || shown ? 1 : 0.5)
+        hasVisualContent: ownLabel || text !== ""
+        text: ownLabel ? "" : (shown ? root.modeGlyph(root.activeMode) : number)
+        opacity: shown ? 1 : (occupied ? 0.6 : 0.5)
         horizontalMargin: 6
         verticalPadding: 6
         fixedWidth: root.vertical ? root.barSize
-          : (showIcons ? appRow.implicitWidth + Style.space(14) : Style.space(20))
+          : (ownLabel ? Math.max(appRow.implicitWidth + Style.space(14), Style.space(20)) : Style.space(20))
         fixedHeight: root.barSize
         onPressed: function() {
           if (shown) root.cycleLayout()
@@ -369,13 +372,19 @@ BarWidget {
           id: appRow
           anchors.centerIn: parent
           spacing: wsButton.iconGap
-          visible: wsButton.showIcons
+          visible: wsButton.ownLabel
 
-          // "1:" in front of the workspace's icons.
+          FontMetrics { id: digits; font: label.font }
+
+          // "1:" in front of the workspace's icons ("5" when empty). Centred on
+          // the digits' ink, not the line box, so it lines up with the icons.
           Text {
+            id: label
             anchors.verticalCenter: parent.verticalCenter
+            anchors.verticalCenterOffset: height / 2 - digits.ascent
+              - digits.tightBoundingRect("0").y - digits.tightBoundingRect("0").height / 2
             textFormat: Text.PlainText
-            text: wsButton.number + ":"
+            text: wsButton.showIcons ? wsButton.number + ":" : wsButton.number
             color: wsButton.lineColor
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.body
@@ -385,6 +394,7 @@ BarWidget {
             model: wsButton.showIcons ? wsButton.apps : []
 
             Item {
+              anchors.verticalCenter: parent.verticalCenter
               required property string modelData
               readonly property string source: root.appIcon(modelData)
               width: wsButton.iconSize
