@@ -88,3 +88,6 @@ hl.unbind("SUPER + CTRL + L")  -- was: Lock system (lock is on SUPER + ALT + L)
 
 -- Game mode: animations off, opaque windows, VRR, performance power, notifications paused.
 o.bind("SUPER + F1", "Toggle game mode", "~/.local/bin/omarchy-gamemode toggle")
+
+-- Todo App: open if closed, close if open (SUPER + Q also closes it).
+o.bind("SUPER + N", "Todo App", "/home/ultron/.local/bin/todo_app --toggle")
