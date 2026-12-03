@@ -21,9 +21,13 @@ require("hypr.input")
 require("hypr.bindings")
 require("hypr.looknfeel")
 require("hypr.autostart")
+require("hypr.hyprtasking")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- Todo App (Super+N) opens as a centred floating window.
+o.window("^(todo_app)$", { float = true, center = true, size = { 800, 600 } })

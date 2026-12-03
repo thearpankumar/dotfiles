@@ -12,6 +12,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | Path | What |
 |---|---|
 | `hypr/` | Hyprland (Lua) overrides on top of Omarchy: keybindings, input (natural scroll, 3-finger workspace swipe), autostart |
+| `hypr/hyprtasking.lua`, `local/bin/hyprtasking-build` | [hyprtasking](https://github.com/raybbian/hyprtasking) overview (like Windows Task View): 3-finger swipe up opens a grid of all workspaces and windows, swipe down closes. Background follows the current Omarchy theme. Built by hand, see below |
 | `fish/` | fish shell: vi mode, aliases, functions, mise/zoxide/fzf, Starship, auto-starts tmux; `CTRL+V` pastes (fzf variable search moved to `CTRL+ALT+V`) |
 | `starship.toml` | Starship prompt (teal theme) |
 | `tmux/` | tmux: `C-Space` prefix, Nova theme, vim-tmux-navigator, resurrect/continuum, fish panes, image passthrough |
@@ -46,6 +47,9 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `CTRL + SHIFT + ESC` | btop (task manager) |
 | `SUPER + SHIFT + scroll` | Cycle and raise windows on the workspace |
 | `SUPER + W` | Disabled (`SUPER + Q` closes windows) |
+| 3-finger swipe up / down | Open / close the overview (hyprtasking) |
+| 3-finger swipe left / right | Switch workspace |
+| 4-finger swipe | hyprtasking "move" gesture (moved off 3 fingers to avoid clashing with workspace swipe) |
 
 ## Restore
 
@@ -85,6 +89,25 @@ sudo install -d -o "$USER" -g "$USER" -m 755 /var/lib/omarchy-login-wallpaper
 sudo systemctl kill -s HUP systemd-logind      # reload, never restart logind
 sudo plymouth-set-default-theme omarchy-black && sudo limine-update
 ```
+
+## hyprtasking (overview plugin)
+
+Hyprland plugins must match the running compositor exactly, and Omarchy ships no
+`hyprpm` and there is no AUR package, so it is built from source:
+
+```bash
+sudo pacman -S --needed meson ninja jq
+hyprtasking-build        # clones to ~/.local/src/hyprtasking, picks the commit pinned
+                         # for your Hyprland in hyprpm.toml, installs
+                         # ~/.local/lib/hyprland/libhyprtasking.so
+```
+
+Then log out and back in. `hypr/hyprtasking.lua` loads the plugin only if that file
+exists, so the rest of the config works without it.
+
+**Rerun `hyprtasking-build` after every Hyprland update**, then log out and in. If upstream
+has no pin for the new Hyprland yet, the script says so; until then move
+`~/.local/lib/hyprland/libhyprtasking.so` away, because a mismatched plugin can crash Hyprland.
 
 Symlinks such as `nvim/lua/plugins/theme.lua` and `btop/themes/current.theme` point into
 `~/.local/state/omarchy/current/theme/`, so apps follow whatever Omarchy theme is active.

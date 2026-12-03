@@ -1,0 +1,30 @@
+#!/bin/bash
+# Build the hyprtasking plugin for the running Hyprland.
+# Plugins must match the compositor exactly: rerun after every Hyprland update.
+# Needs: git meson ninja jq (and the hyprland headers, shipped with hyprland).
+set -euo pipefail
+
+SRC="$HOME/.local/src/hyprtasking"
+DEST="$HOME/.local/lib/hyprland/libhyprtasking.so"
+
+[[ -d $SRC ]] || git clone https://github.com/raybbian/hyprtasking "$SRC"
+git -C "$SRC" fetch -q origin
+
+hypr=$(hyprctl version -j | jq -r .commit)
+# hyprpm.toml pins a plugin commit for each Hyprland release commit.
+pin=$(git -C "$SRC" show origin/main:hyprpm.toml | grep -F "[\"$hypr\"" | cut -d'"' -f4 || true)
+if [[ -z $pin ]]; then
+  echo "hyprtasking has no pin for Hyprland $hypr yet. Keep the old build disabled or wait for upstream." >&2
+  exit 1
+fi
+
+git -C "$SRC" checkout -q "$pin"
+rm -rf "$SRC/build"
+meson setup "$SRC/build" "$SRC" --buildtype=release
+meson compile -C "$SRC/build"
+
+mkdir -p "${DEST%/*}"
+# Rename, never overwrite in place: Hyprland has the old file mapped.
+cp "$SRC/build/libhyprtasking.so" "$DEST.new"
+mv "$DEST.new" "$DEST"
+echo "Built hyprtasking $pin for Hyprland $hypr. Log out and back in to load it."
