@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Services.Mpris
 import qs.Ui
 import qs.Commons
 import qs.Commons as Commons
@@ -8,9 +9,39 @@ BarWidget {
   id: root
   moduleName: "ultron.nowplaying"
 
-  readonly property var mediaService: bar?.shell?.firstPartyServiceFor("omarchy.media")
-  readonly property var activePlayer: mediaService ? mediaService.activePlayer : null
-  readonly property var sourcePlayers: mediaService ? mediaService.sourcePlayers : []
+  // User bar widgets can't reach Omarchy's media service (only full bar
+  // replacements can), so this talks to MPRIS directly with the same calls.
+  readonly property QtObject mediaService: QtObject {
+    property string preferredKey: ""
+    readonly property var players: {
+      var all = Mpris.players ? Mpris.players.values : []
+      // playerctld only mirrors the other players.
+      return all.filter(function(p) { return p && String(p.dbusName || "").indexOf("playerctld") === -1 })
+    }
+    readonly property var sourcePlayers: players
+    readonly property var activePlayer: {
+      var list = players
+      for (var i = 0; i < list.length; i++)
+        if (playerKey(list[i]) === preferredKey) return list[i]
+      for (var j = 0; j < list.length; j++)
+        if (list[j].isPlaying) return list[j]
+      for (var k = 0; k < list.length; k++)
+        if (list[k].trackTitle) return list[k]
+      return null
+    }
+    function playerKey(player) { return player ? String(player.dbusName || "") : "" }
+    function selectPlayer(key) { preferredKey = String(key || "") }
+    function runAction(action, showFeedback, key) {
+      var player = activePlayer
+      if (key) for (var i = 0; i < players.length; i++) if (playerKey(players[i]) === key) player = players[i]
+      if (!player) return
+      if (action === "playPause") player.togglePlaying()
+      else if (action === "next" && player.canGoNext) player.next()
+      else if (action === "previous" && player.canGoPrevious) player.previous()
+    }
+  }
+  readonly property var activePlayer: mediaService.activePlayer
+  readonly property var sourcePlayers: mediaService.sourcePlayers
 
   readonly property bool hasMedia: activePlayer !== null && (activePlayer.trackTitle || activePlayer.trackArtist)
   readonly property bool isPlaying: !!activePlayer && !!activePlayer.isPlaying

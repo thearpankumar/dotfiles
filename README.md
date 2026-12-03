@@ -21,8 +21,8 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `mise/` | mise: `disable_tools = ["uv"]` so the standalone `~/.local/bin/uv` is used instead of Omarchy's lazy mise uv (it was re-downloading uv on every `uv` call); pnpm pin |
 | `omarchy/` | Omarchy shell/bar (screensaver off, lock after 5 min; now playing at the start of the right group; mic mute and screen-share indicator next to the speaker), menu extensions, hooks |
 | `omarchy/plugins/ultron.lock/` | Custom lock screen: current wallpaper (sharp, dark tint), big clock + date, Omarchy password box |
-| `omarchy/plugins/ultron.nowplaying/` | Bar: now-playing title scrolling as a marquee while music plays. Left click opens previous / play-pause / next, right click plays/pauses, scroll skips. Uses Omarchy's built-in media service, so media keys keep working |
-| `omarchy/plugins/ultron.screenshare/` | Bar: red screen icon while any app (Teams, Meet, Discord…) shares the screen. Detects the `xdph-streaming-*` PipeWire node the Hyprland portal creates per share |
+| `omarchy/plugins/ultron.nowplaying/` | Bar: now-playing title scrolling as a marquee while music plays. Left click opens previous / play-pause / next, right click plays/pauses, scroll skips. Reads MPRIS directly (user bar widgets can't reach Omarchy's media service); the built-in service stays on, so media keys keep working |
+| `omarchy/plugins/ultron.screenshare/` | Bar: red screen icon while any app (Teams, Meet, Discord…) shares the screen. Detects the `xdg-desktop-portal-hyprland` Video/Source PipeWire node the portal creates per share |
 | `omarchy/plugins/custom.monitor/` | Display panel (bar, right): adds a Mode row — Extend / Mirror / External only — when an external display is connected |
 | `local/bin/omarchy-gamemode` | Game mode (`SUPER+F1`): no animations/blur/shadows, opaque windows, VRR, performance power, notifications paused; wallpaper and shortcuts unchanged |
 | `local/bin/omarchy-login-wallpaper-sync`, `systemd/user/omarchy-login-wallpaper.*` | Copies the current desktop wallpaper for the SDDM login screen on every wallpaper/theme change |
