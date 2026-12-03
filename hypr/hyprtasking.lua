@@ -35,6 +35,12 @@ hl.config({
     hyprtasking = {
       layout = "grid",
       bg_color = theme_background(),
+      -- Closing the overview lands on the workspace under the cursor.
+      exit_on_hovered = true,
+      -- Left click goes to a workspace; right-button drag moves a window.
+      -- (Double-click drag needs a plugin patch: one button can't do both.)
+      select_button = 0x110, -- BTN_LEFT
+      drag_button = 0x111,   -- BTN_RIGHT
       gestures = {
         enabled = true,
         open_fingers = 3,
