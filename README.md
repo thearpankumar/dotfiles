@@ -49,7 +49,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `SUPER + W` | Disabled (`SUPER + Q` closes windows) |
 | 3-finger swipe up / down | Open / close the overview (hyprtasking) |
 | 3-finger swipe left / right | Switch workspace |
-| Overview: left click / right-drag | Go to that workspace / move a window to another workspace (closing lands on the hovered workspace) |
+| Overview: left-drag / right click | Move a window to another workspace / go to that workspace (closing lands on the hovered workspace) |
 | 4-finger swipe | hyprtasking "move" gesture (moved off 3 fingers to avoid clashing with workspace swipe) |
 
 ## Restore
