@@ -50,9 +50,6 @@
           "id": "omarchy.weather"
         },
         {
-          "id": "omarchy.media"
-        },
-        {
           "id": "omarchy.system-update"
         }
       ],
@@ -65,6 +62,9 @@
         }
       ],
       "right": [
+        {
+          "id": "ultron.nowplaying"
+        },
         {
           "id": "omarchy.tray"
         },

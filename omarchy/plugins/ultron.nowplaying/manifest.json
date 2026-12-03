@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ultron.nowplaying",
+  "name": "Now playing",
+  "version": "1.0.0",
+  "author": "ultron",
+  "description": "Scrolling now-playing title; click for previous / play-pause / next",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "NowPlaying.qml"
+  },
+  "barWidget": {
+    "displayName": "Now playing",
+    "description": "Scrolling now-playing title; click for playback controls",
+    "category": "Media",
+    "allowMultiple": false
+  }
+}
