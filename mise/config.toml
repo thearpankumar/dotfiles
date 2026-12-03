@@ -1,7 +1,7 @@
 [settings]
-# uv is installed standalone in ~/.local/bin; stop Omarchy's lazy mise uv from shadowing it.
+# uv and codex are installed standalone in ~/.local/bin; stop Omarchy's lazy mise copies from shadowing them.
 # (mise's recommended way: "@system is deprecated, use MISE_DISABLE_TOOLS instead")
-disable_tools = ["uv"]
+disable_tools = ["uv", "codex"]
 
 [tools]
 pnpm = "12.21.0"

@@ -224,3 +224,15 @@ command -q starship; and starship init fish | source
 if not set -q TMUX; and isatty stdin; and not set -q VSCODE_PID; and not set -q TERMINAL_EMULATOR; and command -q tmux
     tmux
 end
+
+# Token for Claude Code GitHub plugin (fetched from gh at shell start)
+if command -q gh
+    set -gx GITHUB_PERSONAL_ACCESS_TOKEN (gh auth token 2>/dev/null)
+end
+
+# pnpm
+set -gx PNPM_HOME '/home/ultron/.local/share/pnpm'
+if test "$PATH[1]" != "$PNPM_HOME/bin"
+  set -gx PATH "$PNPM_HOME/bin" $PATH
+end
+# pnpm end

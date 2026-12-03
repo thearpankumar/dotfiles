@@ -18,7 +18,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `tmux/` | tmux: `C-Space` prefix, Nova theme, vim-tmux-navigator, resurrect/continuum, fish panes, image passthrough |
 | `nvim/` | LazyVim + Omarchy theme sync, my old shortcuts, Claude Code, DAP, Rust, Markdown, Diffview, images |
 | `ghostty/` | Ghostty terminal (default): 3px padding, launches fish → tmux |
-| `mise/` | mise: `disable_tools = ["uv"]` so the standalone `~/.local/bin/uv` is used instead of Omarchy's lazy mise uv (it was re-downloading uv on every `uv` call); pnpm pin |
+| `mise/` | mise: `disable_tools = ["uv", "codex"]` so the standalone `~/.local/bin` copies are used instead of Omarchy's lazy mise ones (it was re-downloading uv on every `uv` call); pnpm pin |
 | `omarchy/` | Omarchy shell/bar (screensaver off, lock after 5 min; now playing at the start of the right group; mic mute next to the speaker; display icon turns red while screen sharing), menu extensions, hooks |
 | `omarchy/plugins/ultron.lock/` | Custom lock screen: current wallpaper (sharp, dark tint), big clock + date, Omarchy password box |
 | `omarchy/plugins/ultron.workspaces/` | Clone of the workspaces widget: a workspace with windows shows `N:` and its apps' icons (up to 3), empty it shows its number. Icons come from each window's desktop entry; new apps are picked up live (rescans when the app list changes or an icon is missing) |
