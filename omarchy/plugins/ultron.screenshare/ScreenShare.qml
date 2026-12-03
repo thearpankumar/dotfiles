@@ -22,6 +22,11 @@ BarWidget {
     return count
   }
 
+  // The theme's red (colors.toml "red"). Monochrome themes set it to a grey,
+  // so a greyish red falls back to a plain red that still reads as "live".
+  readonly property color shareColor: Commons.Color.urgent.hslSaturation >= 0.25
+    ? Commons.Color.urgent : "#e5484d"
+
   visible: shares > 0
   implicitWidth: visible ? button.implicitWidth : 0
   implicitHeight: button.implicitHeight
@@ -33,7 +38,7 @@ BarWidget {
     text: "󰍹"
     active: true
     useActiveColor: true
-    activeColor: Commons.Color.urgent
+    activeColor: root.shareColor
     tooltipText: strings.tn("tooltip", root.shares).arg(root.shares)
   }
 }
