@@ -1,19 +1,13 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 0,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
     "background": "opaque",
     "layout": {
-      "left": [
+      "center": [
         {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerBegin": [
@@ -21,20 +15,12 @@
           "id": "omarchy.indicators"
         }
       ],
-      "center": [
-        {
-          "id": "omarchy.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
-        }
-      ],
       "centerEnd": [
         {
           "id": "omarchy.elsewhen",
           "cities": [
             {
-              "name": "Kolkata",
+              "name": "Delhi",
               "zone": "Asia/Kolkata"
             },
             {
@@ -53,13 +39,35 @@
               "name": "London",
               "zone": "Europe/London"
             }
-          ]
+          ],
+          "units": "C",
+          "here": {
+            "name": "Delhi",
+            "zone": "Asia/Kolkata"
+          }
         },
         {
           "id": "omarchy.weather"
         },
         {
+          "id": "omarchy.media"
+        },
+        {
+          "id": "ultron.screenshare"
+        },
+        {
+          "id": "omarchy.microphone"
+        },
+        {
           "id": "omarchy.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
         }
       ],
       "right": [
@@ -93,10 +101,16 @@
           "id": "superwhisper.panel"
         }
       ]
-    }
+    },
+    "position": "top"
   },
+  "cloneSourceRestores": [
+    "ultron.lock"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock"
+  ],
   "dock": {
-    "position": "bottom",
     "pinned": [
       "org.gnome.Nautilus",
       "chromium",
@@ -105,17 +119,17 @@
       "omawrite",
       "X",
       "YouTube"
-    ]
+    ],
+    "position": "bottom"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 0
   },
   "plugins": [
     {
       "id": "ultron.lock"
     }
   ],
-  "disabledPlugins": [
-    "omarchy.lock"
-  ],
-  "cloneSourceRestores": [
-    "ultron.lock"
-  ]
+  "version": 1
 }

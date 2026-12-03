@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ultron.screenshare",
+  "name": "Screen sharing",
+  "version": "1.0.0",
+  "author": "ultron",
+  "description": "Shows a red icon while any app (Teams, Meet, Discord...) is sharing the screen",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "ScreenShare.qml"
+  },
+  "barWidget": {
+    "displayName": "Screen sharing",
+    "description": "Red icon while the screen is being shared",
+    "category": "System",
+    "allowMultiple": false
+  }
+}
