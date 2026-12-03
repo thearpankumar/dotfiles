@@ -32,6 +32,8 @@ cp "${loose[@]}" "$HOME/.config/"
 step "Scripts and user services"
 mkdir -p "$HOME/.local/bin" "$HOME/.config/systemd/user"
 cp local/bin/* "$HOME/.local/bin/"
+mkdir -p "$HOME/.local/share/hyprtasking"
+cp local/share/hyprtasking/* "$HOME/.local/share/hyprtasking/"
 cp systemd/user/* "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
 systemctl --user enable --now omarchy-logind-lock.service omarchy-login-wallpaper.path

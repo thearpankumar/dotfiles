@@ -92,6 +92,11 @@ exists, so the rest of the config works without it.
 overview just doesn't open: Hyprland refuses a plugin built for another version ("API version
 mismatch") instead of crashing. If upstream has no pin for the new Hyprland yet, the script says so.
 
+The build applies a local fix, `local/share/hyprtasking/swipe-end.patch` (installed to
+`~/.local/share/hyprtasking/`). Upstream cancels the swipe-end event, so Hyprland 0.56 never clears
+its active trackpad gesture, and a 3-finger pinch right after a 3-finger swipe segfaults Hyprland.
+Drop the patch once upstream fixes `on_swipe_end` in `src/main.cpp`.
+
 If an Omarchy update ever breaks one of the cloned bar plugins (they're copies of built-ins),
 `omarchy plugin disable <id>` (e.g. `ultron.workspaces`) brings the built-in back.
 

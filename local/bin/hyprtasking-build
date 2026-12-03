@@ -18,7 +18,9 @@ if [[ -z $pin ]]; then
   exit 1
 fi
 
-git -C "$SRC" checkout -q "$pin"
+git -C "$SRC" checkout -q -f "$pin"
+# Local fix: plugin cancelled swipe end, leaking Hyprland's active gesture (pinch then segfaults).
+git -C "$SRC" apply "$HOME/.local/share/hyprtasking/swipe-end.patch"
 rm -rf "$SRC/build"
 meson setup "$SRC/build" "$SRC" --buildtype=release
 meson compile -C "$SRC/build"
