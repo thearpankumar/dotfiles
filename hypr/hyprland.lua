@@ -21,7 +21,6 @@ require("hypr.input")
 require("hypr.bindings")
 require("hypr.looknfeel")
 require("hypr.autostart")
-require("hypr.hyprtasking")
 -- hypr-ws-switcher: 3-finger workspace switcher, installed with `omarchy plugin add`
 -- (settings in hypr/ws-switcher.conf.lua).
 local ws_switcher = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.thearpankumar.ws-switcher/hypr/ws-switcher.lua"

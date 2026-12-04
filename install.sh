@@ -1,7 +1,7 @@
 #!/bin/bash
 # Put these dotfiles on a fresh Omarchy install. Safe to rerun.
 # Everything it overwrites in ~/.config is backed up to ~/.cache first.
-#   ./install.sh            user configs, plugins, scripts, services, hyprtasking
+#   ./install.sh            user configs, plugins, scripts, services
 #   ./install.sh --system   also the login/boot themes and lid behaviour (sudo)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -32,8 +32,6 @@ cp "${loose[@]}" "$HOME/.config/"
 step "Scripts and user services"
 mkdir -p "$HOME/.local/bin" "$HOME/.config/systemd/user"
 cp local/bin/* "$HOME/.local/bin/"
-mkdir -p "$HOME/.local/share/hyprtasking"
-cp local/share/hyprtasking/* "$HOME/.local/share/hyprtasking/"
 cp systemd/user/* "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
 systemctl --user enable --now omarchy-logind-lock.service omarchy-login-wallpaper.path
@@ -58,13 +56,6 @@ else
 fi
 omarchy restart shell >/dev/null 2>&1 || true
 
-step "hyprtasking overview plugin (4-finger swipe up)"
-omarchy pkg add meson ninja jq
-if hyprtasking-build; then
-  echo "    built; log out and back in to load it"
-else
-  echo "    not built (see above); the rest of the config works without it"
-fi
 hyprctl reload >/dev/null
 
 step "Workspace switcher check"

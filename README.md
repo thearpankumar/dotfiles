@@ -12,7 +12,6 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | Path | What |
 |---|---|
 | `hypr/` | Hyprland (Lua) overrides on top of Omarchy: keybindings, input (natural scroll), autostart |
-| `hypr/hyprtasking.lua`, `local/bin/hyprtasking-build` | [hyprtasking](https://github.com/raybbian/hyprtasking) overview (like Windows Task View): 4-finger swipe up opens a grid of all workspaces and windows, swipe down closes. Background follows the current Omarchy theme. Built by hand, see below |
 | `hypr/ws-switcher.conf.lua` | Settings for [hypr-ws-switcher](https://github.com/thearpankumar/hypr-ws-switcher), my 3-finger workspace switcher. Its code lives in that repo; `install.sh` installs it with `omarchy plugin add` |
 | `fish/` | fish shell: vi mode, aliases, functions, mise/zoxide/fzf, Starship, auto-starts tmux; `CTRL+V` pastes (fzf variable search moved to `CTRL+ALT+V`) |
 | `starship.toml` | Starship prompt (teal theme) |
@@ -57,10 +56,7 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `ALT + TAB` / `ALT + SHIFT + TAB` | Next / previous workspace (replaces window cycling) |
 | 3-finger flick left / right | Next / previous workspace |
 | 3-finger swipe and hold (any direction) | Workspace switcher: move the fingers to pick, lift to go there |
-| 3-finger swipe, lift without moving | Workspace switcher stays open: swipe again, click, or arrows + Enter; Esc closes |
-| 4-finger swipe up / down | Open / close the overview (hyprtasking) |
-| Overview: left-drag / right click | Move a window to another workspace / go to that workspace (closing lands on the hovered workspace) |
-| 4-finger swipe | hyprtasking "move" gesture |
+| 3-finger swipe, lift without moving | Workspace switcher stays open: swipe again to pick, or swipe and lift again to close; Esc closes |
 
 ## Restore
 
@@ -69,7 +65,7 @@ On a fresh Omarchy install:
 ```bash
 git clone -b omarchy https://github.com/thearpankumar/dotfiles.git ~/dotfiles-omarchy
 cd ~/dotfiles-omarchy
-./install.sh            # configs, bar plugins, scripts, user services, fish/tmux, hyprtasking
+./install.sh            # configs, bar plugins, scripts, user services, fish/tmux
 ./install.sh --system   # same, plus login theme, boot theme and lid behaviour (asks for sudo)
 ```
 
@@ -90,30 +86,6 @@ to switch, lift without moving to keep it open; a quick sideways flick switches 
   `hypr/input.lua`.
 
 Needs Hyprland 0.56 or newer; `install.sh` warns on older versions.
-
-## hyprtasking (overview plugin)
-
-Hyprland plugins must match the running compositor exactly, and Omarchy ships no
-`hyprpm` and there is no AUR package, so it is built from source:
-
-```bash
-sudo pacman -S --needed meson ninja jq
-hyprtasking-build        # clones to ~/.local/src/hyprtasking, picks the commit pinned
-                         # for your Hyprland in hyprpm.toml, installs
-                         # ~/.local/lib/hyprland/libhyprtasking.so
-```
-
-Then log out and back in. `hypr/hyprtasking.lua` loads the plugin only if that file
-exists, so the rest of the config works without it.
-
-**Rerun `hyprtasking-build` after every Hyprland update**, then log out and in. Until then the
-overview just doesn't open: Hyprland refuses a plugin built for another version ("API version
-mismatch") instead of crashing. If upstream has no pin for the new Hyprland yet, the script says so.
-
-The build applies a local fix, `local/share/hyprtasking/swipe-end.patch` (installed to
-`~/.local/share/hyprtasking/`). Upstream cancels the swipe-end event, so Hyprland 0.56 never clears
-its active trackpad gesture, and a 3-finger pinch right after a 3-finger swipe segfaults Hyprland.
-Drop the patch once upstream fixes `on_swipe_end` in `src/main.cpp`.
 
 If an Omarchy update ever breaks one of the cloned bar plugins (they're copies of built-ins),
 `omarchy plugin disable <id>` (e.g. `ultron.workspaces`) brings the built-in back.
