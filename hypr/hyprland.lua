@@ -24,7 +24,7 @@ require("hypr.autostart")
 require("hypr.hyprtasking")
 -- hypr-ws-switcher: 3-finger workspace switcher, installed with `omarchy plugin add`
 -- (settings in hypr/ws-switcher.conf.lua).
-local ws_switcher = os.getenv("HOME") .. "/.config/omarchy/plugins/hypr-ws-switcher/hypr/ws-switcher.lua"
+local ws_switcher = os.getenv("HOME") .. "/.config/omarchy/plugins/io.github.thearpankumar.ws-switcher/hypr/ws-switcher.lua"
 local ws_file = io.open(ws_switcher)
 if ws_file then ws_file:close(); dofile(ws_switcher) end
 

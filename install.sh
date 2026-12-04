@@ -50,11 +50,11 @@ done
 
 step "Workspace switcher plugin (3-finger swipe)"
 # Code lives in its own repo; these dotfiles keep only hypr/ws-switcher.conf.lua.
-if [[ -d $HOME/.config/omarchy/plugins/hypr-ws-switcher ]]; then
-  omarchy plugin update hypr-ws-switcher --yes >/dev/null || echo "    could not update hypr-ws-switcher"
+if [[ -d $HOME/.config/omarchy/plugins/io.github.thearpankumar.ws-switcher ]]; then
+  omarchy plugin update io.github.thearpankumar.ws-switcher --yes >/dev/null || echo "    could not update io.github.thearpankumar.ws-switcher"
 else
   omarchy plugin add https://github.com/thearpankumar/hypr-ws-switcher --enable --yes >/dev/null ||
-    echo "    could not add hypr-ws-switcher"
+    echo "    could not add the workspace switcher"
 fi
 omarchy restart shell >/dev/null 2>&1 || true
 
