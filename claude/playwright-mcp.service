@@ -1,0 +1,15 @@
+[Unit]
+Description=Playwright MCP server, shared by all Claude Code sessions
+After=graphical-session.target
+
+[Service]
+# Listens only on localhost; Claude Code connects to http://127.0.0.1:8931/mcp.
+# Pinned version, so starting it never downloads a new release.
+# Node comes from mise; change the PATH if node lives elsewhere.
+Environment=PATH=%h/.local/share/mise/installs/node/latest/bin:/usr/bin
+ExecStart=%h/.local/share/mise/installs/node/latest/bin/npx -y @playwright/mcp@0.0.86 --host 127.0.0.1 --port 8931
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

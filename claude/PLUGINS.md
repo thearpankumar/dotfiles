@@ -22,8 +22,8 @@ Plugins installed in Claude Code (user scope).
 | code-review | claude-plugins-official | Multi-agent PR review | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review |
 | security-guidance | claude-plugins-official | Warns about insecure code as it's written | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance |
 | skill-creator | claude-plugins-official | Create and evaluate custom skills | https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator |
-| playwright | claude-plugins-official | Browser automation via Playwright MCP | https://github.com/microsoft/playwright-mcp |
-| chrome-devtools-mcp | claude-plugins-official | Control/inspect live Chrome | https://github.com/ChromeDevTools/chrome-devtools-mcp |
+| playwright | claude-plugins-official | Browser automation via Playwright MCP. **Disabled**: replaced by one shared server, see [Saving RAM](#saving-ram-one-shared-playwright-mcp) | https://github.com/microsoft/playwright-mcp |
+| chrome-devtools-mcp | claude-plugins-official | Control/inspect live Chrome. **Disabled**: overlaps with Playwright, about 300 MB per session | https://github.com/ChromeDevTools/chrome-devtools-mcp |
 | github | claude-plugins-official | GitHub MCP server (needs `GITHUB_PERSONAL_ACCESS_TOKEN`) | https://github.com/github/github-mcp-server |
 | cc-plugin-you-should-know | builtin | Recommended: a side agent watches longer tasks and surfaces things you might miss above the prompt | Ships with Claude Code |
 
@@ -36,7 +36,7 @@ claude plugin marketplace add JuliusBrussee/caveman
 
 claude plugin install ponytail@ponytail
 claude plugin install caveman@caveman   # update: claude plugin update caveman@caveman
-for p in superpowers frontend-design feature-dev code-review security-guidance skill-creator playwright chrome-devtools-mcp github; do
+for p in superpowers frontend-design feature-dev code-review security-guidance skill-creator github; do
   claude plugin install "$p@claude-plugins-official"
 done
 
@@ -49,6 +49,36 @@ GitHub plugin token (fish, `~/.config/fish/config.fish`):
 ```fish
 set -gx GITHUB_PERSONAL_ACCESS_TOKEN (gh auth token)
 ```
+
+## Saving RAM: one shared Playwright MCP
+
+Every Claude Code session starts its own copy of each stdio MCP server. With the
+`playwright` and `chrome-devtools-mcp` plugins that was about 500 MB per session (plus about
+150 MB for headroom), so two sessions used about 1 GB on MCP servers alone.
+
+Instead:
+
+- `chrome-devtools-mcp` is not installed: it overlaps with Playwright.
+- The `playwright` plugin is not installed either. One Playwright MCP server (about 220 MB)
+  runs as a user service, and every session connects to it over HTTP.
+
+```sh
+cp claude/playwright-mcp.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now playwright-mcp.service
+claude mcp add --transport http -s user playwright http://127.0.0.1:8931/mcp
+claude mcp list   # playwright: http://127.0.0.1:8931/mcp (HTTP) - Connected
+```
+
+If the plugins are already installed, turn them off instead:
+`claude plugin disable playwright@claude-plugins-official` and
+`claude plugin disable chrome-devtools-mcp@claude-plugins-official`.
+
+- It listens only on `127.0.0.1`, but any local program can drive the browser through it.
+- Sessions share one browser, so two sessions automating at the same moment can collide.
+- Upgrade: bump `@playwright/mcp@<version>` in the unit, then
+  `systemctl --user daemon-reload && systemctl --user restart playwright-mcp`.
+- Not working: `systemctl --user status playwright-mcp`.
 
 ## Headroom (context compression proxy)
 
