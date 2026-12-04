@@ -47,6 +47,15 @@ omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true
 for p in omarchy/plugins/*/; do
   omarchy plugin enable "$(basename "$p")" >/dev/null 2>&1 || echo "    could not enable $(basename "$p")"
 done
+
+step "Workspace switcher plugin (3-finger swipe)"
+# Code lives in its own repo; these dotfiles keep only hypr/ws-switcher.conf.lua.
+if [[ -d $HOME/.config/omarchy/plugins/hypr-ws-switcher ]]; then
+  omarchy plugin update hypr-ws-switcher --yes >/dev/null || echo "    could not update hypr-ws-switcher"
+else
+  omarchy plugin add https://github.com/thearpankumar/hypr-ws-switcher --enable --yes >/dev/null ||
+    echo "    could not add hypr-ws-switcher"
+fi
 omarchy restart shell >/dev/null 2>&1 || true
 
 step "hyprtasking overview plugin (4-finger swipe up)"
@@ -58,7 +67,7 @@ else
 fi
 hyprctl reload >/dev/null
 
-step "Workspace switcher (3-finger swipe)"
+step "Workspace switcher check"
 # Needs Hyprland's Lua live gestures, added in 0.56.
 hypr_version=$(hyprctl version 2>/dev/null | sed -n 's/^Hyprland \([0-9][0-9.]*\).*/\1/p' | head -1)
 if [[ -n $hypr_version ]] && [[ $(printf '%s\n' 0.56 "$hypr_version" | sort -V | head -1) != 0.56 ]]; then

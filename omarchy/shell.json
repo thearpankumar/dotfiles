@@ -136,7 +136,7 @@
       "id": "ultron.notifications"
     },
     {
-      "id": "ultron.wsswitcher"
+      "id": "hypr-ws-switcher"
     }
   ],
   "version": 1
