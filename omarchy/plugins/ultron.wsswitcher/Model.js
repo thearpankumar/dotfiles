@@ -4,8 +4,24 @@
 
 var MAX_COLUMNS = 5
 
+// Balanced rows: as few rows as MAX_COLUMNS allows, then spread the cards
+// evenly over them (6 cards = 3 + 3, not 5 + 1).
 function columnsFor(count) {
-  return Math.max(1, Math.min(MAX_COLUMNS, count))
+  if (count <= 0) return 1
+  var rows = Math.ceil(count / MAX_COLUMNS)
+  return Math.ceil(count / rows)
+}
+
+// Card width that fits `count` cards in the available area. The card height
+// follows from the width (header + 16:10 preview), so both limits apply.
+// fixedHeight is the part of a card's height that does not scale with width.
+function cardWidthFor(count, availW, availH, gap, fixedHeight, padX, maxWidth, minWidth) {
+  var cols = columnsFor(count)
+  var rows = Math.ceil(Math.max(1, count) / cols)
+  var byWidth = (availW - gap * (cols - 1)) / cols
+  var previewH = (availH - gap * (rows - 1)) / rows - fixedHeight
+  var byHeight = previewH * 16 / 10 + padX
+  return Math.floor(Math.max(minWidth, Math.min(maxWidth, byWidth, byHeight)))
 }
 
 // One state-file line: "<seq> <phase> <col steps> <row steps>". Null if malformed.

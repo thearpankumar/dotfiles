@@ -190,7 +190,10 @@ Item {
   readonly property int pad: Style.space(18)
   readonly property int gap: Style.space(16)
   readonly property int cardPad: Style.space(10)
-  readonly property int cardWidth: Style.space(300)
+  // Largest card (up to 300) that keeps the whole grid on screen.
+  readonly property int cardWidth: Model.cardWidthFor(cards.length,
+    overlay.width * 0.94 - pad * 2, overlay.height * 0.88 - pad * 2, gap,
+    cardPad * 3 + headerHeight, cardPad * 2, Style.space(300), Style.space(140))
   readonly property int previewHeight: Math.round((cardWidth - cardPad * 2) * 10 / 16)
   readonly property int headerHeight: Style.space(26)
   readonly property int iconSize: Style.space(18)

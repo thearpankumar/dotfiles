@@ -2,7 +2,7 @@
 const fs = require("fs"), assert = require("assert")
 const M = {}
 new Function("exports", fs.readFileSync(__dirname + "/Model.js", "utf8").replace(".pragma library", "") +
-  "\nexports.move=move;exports.parseState=parseState;exports.buildCards=buildCards;exports.columnsFor=columnsFor;exports.indexOfWorkspace=indexOfWorkspace")(M)
+  "\nexports.move=move;exports.parseState=parseState;exports.buildCards=buildCards;exports.columnsFor=columnsFor;exports.cardWidthFor=cardWidthFor;exports.indexOfWorkspace=indexOfWorkspace")(M)
 
 // 8 cards, 5 wide: row 0 = 0..4, row 1 = 5..7
 assert.strictEqual(M.move(0, 8, 5, 1, 0), 1)
@@ -13,7 +13,19 @@ assert.strictEqual(M.move(7, 8, 5, 0, -1), 2)
 assert.strictEqual(M.move(2, 8, 5, 0, 9), 7)         // clamp down
 assert.strictEqual(M.move(0, 0, 5, 1, 1), 0)
 assert.strictEqual(M.columnsFor(3), 3)
-assert.strictEqual(M.columnsFor(12), 5)
+assert.strictEqual(M.columnsFor(5), 5)
+assert.strictEqual(M.columnsFor(6), 3)
+assert.strictEqual(M.columnsFor(7), 4)
+assert.strictEqual(M.columnsFor(10), 5)
+assert.strictEqual(M.columnsFor(12), 4)
+// 1920x1200 screen: 10 cards in 5 columns must fit the width
+const w10 = M.cardWidthFor(10, 1700, 1000, 16, 80, 20, 300, 120)
+assert.ok(w10 * 5 + 16 * 4 <= 1700, "fits width")
+assert.strictEqual(M.cardWidthFor(2, 1700, 1000, 16, 80, 20, 300, 120), 300)   // capped at max
+// many rows: height limits it
+const w20 = M.cardWidthFor(20, 1700, 600, 16, 80, 20, 300, 120)
+const rows20 = Math.ceil(20 / M.columnsFor(20))
+assert.ok(rows20 * ((w20 - 20) * 10 / 16 + 80) + 16 * (rows20 - 1) <= 600 || w20 === 120, "fits height")
 
 assert.deepStrictEqual(M.parseState("7 move -2 1\n"), { seq: 7, phase: "move", col: -2, row: 1 })
 assert.strictEqual(M.parseState(""), null)
