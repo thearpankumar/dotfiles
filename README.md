@@ -11,8 +11,9 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 
 | Path | What |
 |---|---|
-| `hypr/` | Hyprland (Lua) overrides on top of Omarchy: keybindings, input (natural scroll, 3-finger workspace swipe), autostart |
-| `hypr/hyprtasking.lua`, `local/bin/hyprtasking-build` | [hyprtasking](https://github.com/raybbian/hyprtasking) overview (like Windows Task View): 3-finger swipe up opens a grid of all workspaces and windows, swipe down closes. Background follows the current Omarchy theme. Built by hand, see below |
+| `hypr/` | Hyprland (Lua) overrides on top of Omarchy: keybindings, input (natural scroll), autostart |
+| `hypr/hyprtasking.lua`, `local/bin/hyprtasking-build` | [hyprtasking](https://github.com/raybbian/hyprtasking) overview (like Windows Task View): 4-finger swipe up opens a grid of all workspaces and windows, swipe down closes. Background follows the current Omarchy theme. Built by hand, see below |
+| `hypr/ws-switcher.lua`, `omarchy/plugins/ultron.wsswitcher/` | Workspace switcher on a 3-finger swipe, see below. Pure Lua gesture + shell plugin, so nothing to rebuild after Hyprland updates |
 | `fish/` | fish shell: vi mode, aliases, functions, mise/zoxide/fzf, Starship, auto-starts tmux; `CTRL+V` pastes (fzf variable search moved to `CTRL+ALT+V`) |
 | `starship.toml` | Starship prompt (teal theme) |
 | `tmux/` | tmux: `C-Space` prefix, Nova theme, vim-tmux-navigator, resurrect/continuum, fish panes, image passthrough |
@@ -54,10 +55,12 @@ Exceptions: `local/bin/` → `~/.local/bin/`, `systemd/user/` → `~/.config/sys
 | `SUPER + SHIFT + scroll` | Cycle and raise windows on the workspace |
 | `SUPER + W` | Disabled (`SUPER + Q` closes windows) |
 | `ALT + TAB` / `ALT + SHIFT + TAB` | Next / previous workspace (replaces window cycling) |
-| 3-finger swipe up / down | Open / close the overview (hyprtasking) |
-| 3-finger swipe left / right | Switch workspace |
+| 3-finger flick left / right | Next / previous workspace |
+| 3-finger swipe and hold (any direction) | Workspace switcher: move the fingers to pick, lift to go there |
+| 3-finger swipe, lift without moving | Workspace switcher stays open: swipe again, click, or arrows + Enter; Esc closes |
+| 4-finger swipe up / down | Open / close the overview (hyprtasking) |
 | Overview: left-drag / right click | Move a window to another workspace / go to that workspace (closing lands on the hovered workspace) |
-| 4-finger swipe | hyprtasking "move" gesture (moved off 3 fingers to avoid clashing with workspace swipe) |
+| 4-finger swipe | hyprtasking "move" gesture |
 
 ## Restore
 
@@ -72,6 +75,37 @@ cd ~/dotfiles-omarchy
 
 It backs up everything it replaces in `~/.config` to `~/.cache/dotfiles-backup-<date>.tar.gz`
 first, and is safe to rerun. Afterwards press tmux prefix + I once, then log out and back in.
+
+## Workspace switcher (3-finger swipe)
+
+A 3-finger swipe in any direction opens a grid of every workspace that has windows: big
+number, app icons, window count and live previews of its windows. Colours follow the current
+Omarchy theme.
+
+- Keep the fingers down and move them: the selection follows. Lift to switch to it.
+- Lift without moving: the grid stays open. Then swipe again, click a card, or use the arrow
+  keys and Enter. Esc or a click outside closes it.
+- A quick flick left or right skips the grid and goes to the next / previous workspace.
+
+`hypr/ws-switcher.lua` reads the touchpad through Hyprland's Lua live-gesture API (0.56+) and
+writes the steps to `$XDG_RUNTIME_DIR/omarchy-ws-switcher`. The `ultron.wsswitcher` shell plugin
+watches that file and draws the grid. No compiled plugin, so nothing to rebuild after updates.
+Previews capture only while the grid is open.
+
+Tune it for your touchpad in the `settings` block at the top of `hypr/ws-switcher.lua` (saving
+reloads Hyprland):
+
+| Setting | Default | What |
+|---|---|---|
+| `fingers` | `3` | Fingers for the swipe (hyprtasking uses 4) |
+| `sensitivity` | `1.0` | Higher = less finger travel per card. ~1.5 for a small touchpad, ~0.7 if it feels jumpy |
+| `step_x`, `step_y` | `110`, `90` | Finger travel per card sideways / vertically, at sensitivity 1.0 |
+| `flick` | `true` | `false`: every swipe opens the grid |
+| `flick_ms`, `flick_distance` | `300`, `60` | A flick is over within this time and moves at least this far sideways |
+| `flick_direction` | `1` | `1`: fingers left = next workspace; `-1` reverses it |
+
+After editing the plugin's QML, run `omarchy restart shell` (hot reload can leave it stale).
+`node omarchy/plugins/ultron.wsswitcher/test.js` checks the selection logic.
 
 ## hyprtasking (overview plugin)
 

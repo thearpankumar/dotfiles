@@ -49,7 +49,7 @@ for p in omarchy/plugins/*/; do
 done
 omarchy restart shell >/dev/null 2>&1 || true
 
-step "hyprtasking overview plugin (3-finger swipe up)"
+step "hyprtasking overview plugin (4-finger swipe up)"
 omarchy pkg add meson ninja jq
 if hyprtasking-build; then
   echo "    built; log out and back in to load it"

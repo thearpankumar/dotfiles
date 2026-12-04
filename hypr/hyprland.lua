@@ -22,6 +22,7 @@ require("hypr.bindings")
 require("hypr.looknfeel")
 require("hypr.autostart")
 require("hypr.hyprtasking")
+require("hypr.ws-switcher")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")

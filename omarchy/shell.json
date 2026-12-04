@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "none",
+    "background": "glassy",
     "layout": {
       "center": [
         {
@@ -134,6 +134,9 @@
     },
     {
       "id": "ultron.notifications"
+    },
+    {
+      "id": "ultron.wsswitcher"
     }
   ],
   "version": 1

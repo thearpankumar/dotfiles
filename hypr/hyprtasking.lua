@@ -1,5 +1,5 @@
 -- hyprtasking: workspace/window overview (like Windows Task View).
--- Swipe up with 3 fingers to open, swipe down to close.
+-- Swipe up with 4 fingers to open, swipe down to close.
 --
 -- The plugin is built by hand: it must match the running Hyprland exactly.
 -- Rebuild after every Hyprland update (see dotfiles README, "hyprtasking").
@@ -39,10 +39,10 @@ hl.config({
       exit_on_hovered = true,
       gestures = {
         enabled = true,
-        open_fingers = 3,
+        -- 3 fingers belong to the workspace switcher (hypr/ws-switcher.lua).
+        open_fingers = 4,
         open_distance = 300,
         open_positive = true, -- swipe up opens
-        -- 3-finger horizontal already switches workspaces (hypr/input.lua).
         move_fingers = 4,
         move_distance = 300,
       },
