@@ -87,6 +87,8 @@ Omarchy theme.
   keys and Enter. Esc or a click outside closes it.
 - A quick flick left or right skips the grid and goes to the next / previous workspace.
 
+Needs Hyprland 0.56 or newer (Lua live gestures); `install.sh` warns on older versions.
+
 `hypr/ws-switcher.lua` reads the touchpad through Hyprland's Lua live-gesture API (0.56+) and
 writes the steps to `$XDG_RUNTIME_DIR/omarchy-ws-switcher`. The `ultron.wsswitcher` shell plugin
 watches that file and draws the grid. No compiled plugin, so nothing to rebuild after updates.

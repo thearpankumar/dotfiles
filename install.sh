@@ -58,6 +58,18 @@ else
 fi
 hyprctl reload >/dev/null
 
+step "Workspace switcher (3-finger swipe)"
+# Needs Hyprland's Lua live gestures, added in 0.56.
+hypr_version=$(hyprctl version 2>/dev/null | sed -n 's/^Hyprland \([0-9][0-9.]*\).*/\1/p' | head -1)
+if [[ -n $hypr_version ]] && [[ $(printf '%s\n' 0.56 "$hypr_version" | sort -V | head -1) != 0.56 ]]; then
+  echo "    Hyprland $hypr_version is older than 0.56: the switcher will not load. Run omarchy update."
+elif errors=$(hyprctl configerrors 2>/dev/null) && [[ -n ${errors//[[:space:]]/} ]]; then
+  echo "    Hyprland reports config errors, check them:"
+  echo "$errors" | sed 's/^/      /'
+else
+  echo "    ready"
+fi
+
 if [[ ${1:-} == --system ]]; then
   step "System files (login theme, boot theme, lid behaviour)"
   sudo cp -r usr/share/sddm/themes/omarchy-wallpaper /usr/share/sddm/themes/
