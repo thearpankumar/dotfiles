@@ -17,6 +17,7 @@ A comprehensive collection of my desktop environment configurations, featuring a
 - **Alacritty** terminal emulator
 - **Starship** cross-shell prompt
 - **Rofi** application launcher and menus
+- **mise** global config (auto-prune old tool versions after upgrades)
 - **Waybar** customizable status bar
 - **Multiple desktop environment support** (Hyprland, Qtile)
 
