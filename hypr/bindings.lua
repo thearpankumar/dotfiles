@@ -95,3 +95,7 @@ o.bind("SUPER + N", "Todo App", "/home/ultron/.local/bin/todo_app --toggle")
 -- Alt+Tab switches workspaces (replaces Omarchy's window cycling on these keys).
 o.rebind("ALT + TAB", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))
 o.rebind("ALT + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))
+
+-- Scrolling layout: widen/narrow the focused column (window resize keys don't work there).
+o.bind("SUPER + BRACKETRIGHT", "Widen column", hl.dsp.layout("colresize +0.1"), { repeating = true })
+o.bind("SUPER + BRACKETLEFT", "Narrow column", hl.dsp.layout("colresize -0.1"), { repeating = true })
