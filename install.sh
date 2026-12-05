@@ -40,6 +40,9 @@ step "Shell: fish + tmux plugins"
 [[ $(getent passwd "$USER" | cut -d: -f7) == /usr/bin/fish ]] || chsh -s /usr/bin/fish
 [[ -d $HOME/.config/tmux/plugins/tpm ]] || git clone -q https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
 
+step "App icons: Original set (not the theme-colored Papercraft)"
+omarchy icons set Original >/dev/null || echo "    could not set the Original icon set"
+
 step "Bar plugins"
 omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true
 for p in omarchy/plugins/*/; do
