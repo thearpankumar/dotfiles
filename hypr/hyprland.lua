@@ -39,6 +39,7 @@ require("default.hypr.toggles")
 -- Todo App (Super+N) opens as a centred floating window.
 o.window("^(todo_app)$", { float = true, center = true, size = { 800, 600 } })
 
--- About (fastfetch) with the Ultron image logo: Omarchy only auto-fits its own ASCII logo,
--- so size the window to the image layout here.
-o.window("org.omarchy.about", { size = { 745, 480 } })
+-- This machine's own settings (not in the dotfiles repo), loaded only when present.
+local local_conf = os.getenv("HOME") .. "/.config/hypr/local.lua"
+local local_file = io.open(local_conf)
+if local_file then local_file:close(); dofile(local_conf) end

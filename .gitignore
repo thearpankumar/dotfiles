@@ -1,0 +1,6 @@
+# Machine-specific: only for this laptop, so not shared through the dotfiles.
+# fastfetch: the Ultron image logo replaces Omarchy's ASCII art on this machine only.
+fastfetch/
+# hypr/local.lua: this machine's Hyprland extras (e.g. the About window size for that logo);
+# hypr/hyprland.lua loads it only when it exists.
+hypr/local.lua
