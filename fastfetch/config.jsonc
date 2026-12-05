@@ -3,7 +3,7 @@
   "logo": {
     // Omarchy ASCII art: "type": "file", "source": "~/.config/omarchy/branding/about.txt", "color": { "1": "green" },
     "type": "kitty",
-    "source": "~/.config/fastfetch/ultron.jpg",
+    "source": "~/.config/fastfetch/ultron.png",
     "width": 40,
     "height": 24,
     "padding": {
