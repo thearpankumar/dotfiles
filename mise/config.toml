@@ -2,6 +2,10 @@
 # uv and codex are installed standalone in ~/.local/bin; stop Omarchy's lazy mise copies from shadowing them.
 # (mise's recommended way: "@system is deprecated, use MISE_DISABLE_TOOLS instead")
 disable_tools = ["uv", "codex"]
+# Omarchy sets upgrade.auto_prune = false (/etc/mise/conf.d/omarchy.toml) for fear of pruning a live session's version;
+# mise waits upgrade.prune_after (24h) and prune skips versions a running process uses, so re-enable it.
+upgrade.auto_prune = true
 
 [tools]
+node = "26.14.0"
 pnpm = "12.21.0"
