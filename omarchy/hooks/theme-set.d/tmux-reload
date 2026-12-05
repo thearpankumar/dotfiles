@@ -1,0 +1,3 @@
+#!/bin/bash
+# Reload tmux so popups (prefix + t, prefix + g) pick up the new theme's colors.
+tmux source-file ~/.config/tmux/tmux.conf 2>/dev/null || true
